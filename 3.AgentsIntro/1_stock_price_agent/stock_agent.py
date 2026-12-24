@@ -38,7 +38,6 @@ relevant tools again.
 Always reason out loud before acting so the user can follow your chain of thought.
 """
 
-
 FEW_SHOT_EXAMPLES = [
     # Example 1: Single stock lookup
     {
