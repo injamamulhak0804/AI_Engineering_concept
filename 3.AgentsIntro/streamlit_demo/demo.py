@@ -163,7 +163,6 @@ elif sidebar == "3. Session state":
             st.write(f"{note}")
     else:
         st.info("there is no notes here add a notes")
-
     
 elif sidebar == "4. Chat UI Preview":
     st.header("Chat UI Preview")
@@ -194,5 +193,3 @@ elif sidebar == "4. Chat UI Preview":
                 time.sleep(2)
             st.write("Demo")
             st.session_state.chat_msg.append({"role": "assistant", "content": "Dummy response"})
-
-    
