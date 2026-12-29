@@ -1,0 +1,58 @@
+import streamlit as st
+
+from weather_agent.prompt import build_greet_prompt, build_system_prompt
+from weather_agent.client import get_client_and_model
+from weather_agent.agent import run_agent_turns
+
+with st.sidebar:
+    st.header("About this project")
+    st.markdown(build_greet_prompt())
+
+    st.divider()
+
+    st.subheader("Provider")
+    try:
+        _client, model, provider = get_client_and_model()
+        st.success(f"Provider: {provider.name} (model: {model}).")
+    except RuntimeError as e:
+        st.error("Something went wrong")
+
+    st.divider()
+
+    st.subheader("Jinja system prompt")
+    st.caption("The system prompt is the prompt that the agent will use to answer the question.")
+
+    with st.expander("Preview rendered prompt", expanded=False):
+        st.code(build_system_prompt(), language="markdown")
+
+    if st.button("Clear chat"):
+        st.session_state.chat_log = []
+        st.rerun()
+
+st.title("Weather Agent")
+
+prompt = st.chat_input("Ask me about weather condition")
+
+if "chat_log" not in st.session_state:
+    st.session_state.chat_log = []
+
+for entry in st.session_state.chat_log:
+    with st.chat_message(entry["role"]):
+        st.write(entry["content"])
+
+if prompt:
+    st.session_state.chat_log.append({"role": "user", "content": prompt.strip()})
+
+    with st.chat_message("user"):
+        st.write(prompt)
+
+    with st.chat_message("assistant"):
+        with st.spinner("Thinking..."):
+            try: 
+                answer = run_agent_turns(st.session_state.chat_log)
+                st.session_state.chat_log.append({"role": "assistant", "content": answer})
+            except Exception as e:
+                st.error("Something went wrong")
+                answer = str(e)
+
+            st.write(answer)
