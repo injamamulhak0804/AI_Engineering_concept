@@ -4,10 +4,10 @@ import json
 from weather_agent.client import get_client_and_model
 from weather_agent.prompt import build_system_prompt
 from weather_agent.tools import TOOL_FUNCTIONS
-from weather_agent.schemas import TOLL_MENU
+from weather_agent.schemas import TOOL_MENU
 from weather_agent.config import MAX_TURNS
 
-def run_agent_loop(messages: list, max_turns: int = MAX_TURNS) -> str:
+def run_agent_turns(messages: list, max_turns: int = MAX_TURNS) -> str:
     client, model, provider = get_client_and_model()
 
     working = [
@@ -18,14 +18,12 @@ def run_agent_loop(messages: list, max_turns: int = MAX_TURNS) -> str:
         *messages
     ]
 
-    for _ in (MAX_TURNS):
-
+    for _ in range(max_turns):
         reponse = client.chat.completions.create(
             model = model,
             messages=working,
-            tools=TOLL_MENU,
+            tools=TOOL_MENU,
         )
-
         message = reponse.choices[0].message
 
         if not message.tool_calls:
@@ -35,14 +33,14 @@ def run_agent_loop(messages: list, max_turns: int = MAX_TURNS) -> str:
 
         working.append({
             "role": "assistant",
-            "content": message.content,
+            "content": message.content or "",
             "tool_calls":  [
                 {
                     "id": call.id,
                     "type": "function",
                     "function": {
                         "name": call.function.name,
-                        "arguments": json.dumps(call.function.arguments),
+                        "arguments": call.function.arguments,
                     }
                 } for call in message.tool_calls
             ] 

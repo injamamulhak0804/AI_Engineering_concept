@@ -15,8 +15,8 @@ class Provider:
     model: str
 
 PROVIDERS = [
-    Provider("Gemini", "GEMINI_API_KEY", True,"https://generativelanguage.googleapis.com/v1beta/openai/", "gemini-3.8-flash"),
     Provider("Groq", "GROQ_API_KEY", True, "https://api.groq.com/openai/v1", "openai/gpt-oss-120b"),
+    Provider("Gemini", "GEMINI_API_KEY", True,"https://generativelanguage.googleapis.com/v1beta/openai/", "gemini-3.8-flash"),
 ]
 
 def select_provider():

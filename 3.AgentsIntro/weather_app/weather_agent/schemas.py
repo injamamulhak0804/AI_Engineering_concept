@@ -2,12 +2,12 @@
 lookup_weather_schema = {
     "type": "function",
     "function": {
-        "name": "lookup_weather_schema",
+        "name": "lookup_weather",
         "description": (
             "Look up CURRENT, live weather for a place using Open-Meteo API."
             "Use this whenever the user asks for the weather in a location, or for wind speed, sky conditions or temperature."
         ),
-        "parameter": {
+        "parameters": {
             "type": "object",
             "properties": {
                 "location": {

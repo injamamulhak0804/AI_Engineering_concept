@@ -50,9 +50,12 @@ if prompt:
         with st.spinner("Thinking..."):
             try: 
                 answer = run_agent_turns(st.session_state.chat_log)
-                st.session_state.chat_log.append({"role": "assistant", "content": answer})
+                # st.session_state.chat_log.append({"role": "assistant", "content": answer})
             except Exception as e:
-                st.error("Something went wrong")
+                st.error(f"Request failed: {e}")
+                error_body = getattr(e, "body", None)
+                if error_body is not None:
+                    st.json(error_body)
                 answer = str(e)
 
             st.write(answer)

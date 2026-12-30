@@ -14,4 +14,4 @@ PROJECT_ROOT = Path(__file__).parent.parent
 
 PROMPTS_DIR = PROJECT_ROOT / "weather_agent" / "prompts"
 
-MAX_TURNS = os.getenv("MAX_TURNS", 5)
+MAX_TURNS = int(os.getenv("MAX_TURNS", 5))

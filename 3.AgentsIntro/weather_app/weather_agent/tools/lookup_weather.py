@@ -70,4 +70,4 @@ def lookup_weather(location: str)-> str:
     except Exception as err:
         return f"Unexpected weather response error: {err}"
 
-lookup_weather("chennai")
+# lookup_weather("chennai")
